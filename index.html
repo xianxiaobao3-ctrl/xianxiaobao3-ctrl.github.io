@@ -3,18 +3,154 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Zx 的主页</title>
+<title>Zx · 光伏质量管理</title>
+<meta name="description" content="光伏行业质量管理 10 年以上，NPI/DQE、ORT 可靠性、OQC 与客诉处理。严检把关，精准拦截。">
 <style>
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  body { min-height: 100vh; display: flex; align-items: center; justify-content: center; background: #0d1117; color: #f0f6fc; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; text-align: center; }
-  h1 { font-size: 3.5rem; font-weight: 700; letter-spacing: 0.05em; margin-bottom: 1rem; }
-  p { font-size: 1.25rem; color: #8b949e; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  :root{
+    --bg:#0a0e14; --panel:#11161f; --line:#1f2733;
+    --text:#e6edf3; --muted:#8b98a9; --accent:#e60012; --gold:#d4a24e;
+  }
+  html{ scroll-behavior:smooth; }
+  body{
+    background:var(--bg); color:var(--text);
+    font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;
+    line-height:1.7; -webkit-font-smoothing:antialiased;
+  }
+  .glow{
+    position:fixed; inset:0; pointer-events:none; z-index:0;
+    background:
+      radial-gradient(600px 400px at 80% -10%, rgba(230,0,18,.14), transparent 60%),
+      radial-gradient(700px 500px at 10% 110%, rgba(212,162,78,.10), transparent 60%);
+  }
+  .wrap{ position:relative; z-index:1; max-width:960px; margin:0 auto; padding:0 24px; }
+  header{ padding:28px 0; display:flex; justify-content:space-between; align-items:center; }
+  .logo{ font-size:20px; font-weight:700; letter-spacing:.5px; }
+  .logo span{ color:var(--accent); }
+  nav a{ color:var(--muted); text-decoration:none; margin-left:28px; font-size:14px; transition:color .2s; }
+  nav a:hover{ color:var(--text); }
+  .hero{ padding:96px 0 72px; text-align:center; }
+  .hero .kicker{
+    display:inline-block; padding:4px 14px; border:1px solid var(--line); border-radius:999px;
+    color:var(--gold); font-size:13px; letter-spacing:2px; margin-bottom:28px;
+  }
+  .hero h1{ font-size:clamp(36px,6vw,58px); line-height:1.25; font-weight:800; letter-spacing:1px; }
+  .hero h1 .red{ color:var(--accent); }
+  .hero p{ margin:26px auto 0; max-width:620px; color:var(--muted); font-size:17px; }
+  .stats{ display:flex; justify-content:center; gap:56px; margin-top:52px; flex-wrap:wrap; }
+  .stat b{ display:block; font-size:34px; font-weight:800; }
+  .stat b i{ font-style:normal; color:var(--accent); }
+  .stat small{ color:var(--muted); font-size:13px; letter-spacing:1px; }
+  section{ padding:56px 0; }
+  h2{ font-size:24px; font-weight:700; margin-bottom:8px; }
+  h2::before{ content:""; display:block; width:36px; height:3px; background:var(--accent); margin-bottom:16px; border-radius:2px; }
+  .sub{ color:var(--muted); margin-bottom:32px; font-size:15px; }
+  .grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:16px; }
+  .card{
+    background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:26px 22px;
+    transition:transform .25s, border-color .25s;
+  }
+  .card:hover{ transform:translateY(-4px); border-color:#2c3847; }
+  .card .tag{ color:var(--gold); font-size:12px; letter-spacing:2px; }
+  .card h3{ font-size:18px; margin:10px 0 8px; }
+  .card p{ color:var(--muted); font-size:14px; }
+  .motto{
+    margin:24px 0 8px; padding:44px 32px; text-align:center;
+    background:linear-gradient(135deg, rgba(230,0,18,.10), rgba(212,162,78,.06));
+    border:1px solid var(--line); border-radius:16px;
+  }
+  .motto .big{ font-size:clamp(24px,4vw,34px); font-weight:800; letter-spacing:4px; }
+  .motto .small{ color:var(--muted); margin-top:12px; font-size:14px; letter-spacing:2px; }
+  footer{ padding:40px 0 48px; text-align:center; color:var(--muted); font-size:13px; border-top:1px solid var(--line); margin-top:40px; }
+  .fade{ animation:fade .9s ease both; }
+  .d1{ animation-delay:.1s } .d2{ animation-delay:.2s } .d3{ animation-delay:.3s }
+  @keyframes fade{ from{ opacity:0; transform:translateY(14px) } to{ opacity:1; transform:none } }
 </style>
 </head>
 <body>
-<main>
-  <h1>Zx 的主页</h1>
-  <p>GitHub Pages 已开通</p>
-</main>
+<div class="glow"></div>
+<div class="wrap">
+  <header>
+    <div class="logo">Zx<span>.</span></div>
+    <nav>
+      <a href="#about">关于</a>
+      <a href="#expertise">专长</a>
+      <a href="#motto">理念</a>
+    </nav>
+  </header>
+
+  <div class="hero">
+    <div class="kicker fade">光伏 · 质量管理</div>
+    <h1 class="fade d1">把检验台，<br>搬到<span class="red">客户之前</span></h1>
+    <p class="fade d2">光伏行业质量管理 10 年以上。专注新产品导入与可靠性验证，
+    用加严的模拟测试提前识别风险，让问题在出厂前被拦下，而不是在客户现场被发现。</p>
+    <div class="stats fade d3">
+      <div class="stat"><b>10<i>+</i></b><small>年行业经验</small></div>
+      <div class="stat"><b>3.5%<i>→</i>1.5%</b><small>OQC 判退率改善</small></div>
+      <div class="stat"><b>0</b><small>客诉与退货（清尾项目）</small></div>
+      <div class="stat"><b>100<i>%</i></b><small>新产品订单准时交付</small></div>
+    </div>
+  </div>
+
+  <section id="about">
+    <h2>关于我</h2>
+    <p class="sub">从电池到组件，从产线到客户现场——质量这件事，我做了十年。</p>
+    <div class="grid">
+      <div class="card">
+        <div class="tag">起点</div>
+        <h3>产线质量</h3>
+        <p>从 PQE 做起，熟悉电池与组件制造全流程，理解每一道工序背后的失效模式。</p>
+      </div>
+      <div class="card">
+        <div class="tag">纵深</div>
+        <h3>新产品导入</h3>
+        <p>主导多代电池技术量产导入期的质量策划与风险管控，陪产品从试产走到稳定交付。</p>
+      </div>
+      <div class="card">
+        <div class="tag">现在</div>
+        <h3>材料检测平台</h3>
+        <p>负责浆料等关键材料的模拟客户检测与对标，推动检测前置与客户免检。</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="expertise">
+    <h2>专长</h2>
+    <p class="sub">四件事，是我这十年反复打磨的。</p>
+    <div class="grid">
+      <div class="card">
+        <div class="tag">NPI / DQE</div>
+        <h3>新产品质量策划</h3>
+        <p>APQP、QCP、质量门评审，把风险关在量产之前。</p>
+      </div>
+      <div class="card">
+        <div class="tag">ORT</div>
+        <h3>可靠性验证</h3>
+        <p>持续可靠性监控与寿命评估，用数据说话，不用感觉放行。</p>
+      </div>
+      <div class="card">
+        <div class="tag">OQC</div>
+        <h3>出货质量管控</h3>
+        <p>判退率从 3.5% 降到 1.5%，特采损失率控制在 0.4%。</p>
+      </div>
+      <div class="card">
+        <div class="tag">CQE</div>
+        <h3>客诉与客户验厂</h3>
+        <p>8D 闭环、客户监造对接，清尾项目零客诉、零退货。</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="motto">
+    <div class="motto">
+      <div class="big">严检把关 · 精准拦截</div>
+      <div class="small">质量无小事 · 细节定成败</div>
+    </div>
+  </section>
+
+  <footer>
+    Zx · 光伏质量管理 &nbsp;|&nbsp; 本站由 GitHub Pages 托管
+  </footer>
+</div>
 </body>
 </html>
